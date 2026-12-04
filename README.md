@@ -117,6 +117,34 @@ curl -X PUT localhost:3000/supplierA/status -H 'Content-Type: application/json' 
 curl -X PUT localhost:3000/supplierA/status -H 'Content-Type: application/json' -d '{"down":false}'
 ```
 
+## Screenshots
+
+Taken from the Docker Compose stack running locally.
+
+### Best offer per hotel
+
+`GET /api/hotels?city=delhi`
+
+![De-duplicated Delhi hotels, cheapest first](screenshots/hotels.png)
+
+### Price filter
+
+`GET /api/hotels?city=delhi&minPrice=3000&maxPrice=6000`
+
+![Delhi hotels priced between 3000 and 6000](screenshots/price-filter.png)
+
+### Health check
+
+`GET /health`
+
+![Health report showing both suppliers, Redis and Temporal up](screenshots/health.png)
+
+### Temporal Web UI
+
+Each search is one `hotelSearchWorkflow` run. A failed run is expected after the Postman collection, which takes both suppliers down to check the `503` response.
+
+![Temporal Web UI listing completed workflows and one expected failure](screenshots/temporal.png)
+
 ## Testing
 
 ```bash
