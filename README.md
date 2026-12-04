@@ -4,16 +4,6 @@ Aggregates overlapping hotel offers from two mock suppliers, keeps the cheapest 
 
 **Stack:** Node.js, TypeScript, Express, Temporal, Redis, Docker Compose
 
-## Architecture
-
-```
-                 GET /api/hotels
-Client ───────────────▶ API (Express) ──start workflow──▶ Temporal
-                          ▲    │                              │
-      /supplierA/hotels   │    └── result ◀──────────────┐    ▼
-      /supplierB/hotels   └──────── HTTP (parallel) ─── Worker ───▶ Redis
-```
-
 `hotelSearchWorkflow`:
 
 1. Calls Supplier A and Supplier B **in parallel** (one activity each).
